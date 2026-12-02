@@ -1,14 +1,14 @@
 
 use std::collections::HashMap;
 
-fn get_sorted_frequencies(nums: &[u32]) -> Vec<(u32)> {
+fn get_sorted_frequencies(nums: &[u32]) -> Vec<u32> {
     let mut cnt: HashMap<u32, u32> = HashMap::new();
     for &num in nums {
         *cnt.entry(num).or_insert(0) += 1;
     }
     let mut sorted: Vec<_> = cnt.into_iter().collect();
     sorted.sort_by_key(|a| a.1);
-    sorted.into_iter().map(|(num, freq)| num)
+    sorted.into_iter().map(|(num, _)| num)
         .collect()
 }
 

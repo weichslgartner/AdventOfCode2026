@@ -5,31 +5,28 @@ from aoc import input_as_str
 
 def calc_distance(p: str, points: str, pos: int) -> tuple[int, int]:
     idx = points.index(p)
-    tmp = idx - pos
-    if tmp <= 0:
-        tmp += len(points)
-    return idx, tmp
+    delta = idx - pos
+    if delta <= 0:
+        delta += len(points)
+    return idx, delta
 
 
 def find_furthest_away_waypoint(cnt: Counter[str], points: str, pos: int) -> tuple[int, str, int]:
-    tmp_max = 0
+    delta_max = 0
     p, idx_max = '', 0
     for k in cnt.keys():
-        idx, tmp = calc_distance(k, points, pos)
-        if tmp > tmp_max:
-            tmp_max = tmp
-            idx_max = idx
-            p = k
-    return idx_max, p, tmp_max
+        idx, delta = calc_distance(k, points, pos)
+        if delta > delta_max:
+            delta_max, idx_max, p = delta, idx, k
+    return idx_max, p, delta_max
 
 
 def part_1(points: str, program: str) -> int:
     pos = 0
     distance = 0
     for p in program:
-        idx, tmp = calc_distance(p, points, pos)
-        distance += tmp
-        pos = idx
+        pos, delta = calc_distance(p, points, pos)
+        distance += delta
     return distance
 
 

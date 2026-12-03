@@ -32,14 +32,33 @@ def part_1(grid: Set[Point]):
     pass
 
 
-def part_2(lines):
-    pass
+def part_2(grid):
+    squares = 0
+    while len(grid) > 0:
+        corner = grid.pop()
+        for point in grid:
+            x_delta = point.x - corner.x
+            y_delta = point.y - corner.y
+           # print(x_delta, y_delta)
+            p1 = Point(corner.x - y_delta, corner.y + x_delta)
+            p2 = Point(point.x - y_delta, point.y + x_delta)
+           # print(f"Have {corner} and {point} need {p1} and {p2}")
+            if p1 in grid and p2 in grid:
+                squares += 1
+            p1 = Point(corner.x + y_delta, corner.y - x_delta)
+            p2 = Point(point.x + y_delta, point.y - x_delta)
+          #  print(f"Have {corner} and {point} need {p1} and {p2}")
+            if p1 in grid and p2 in grid:
+                squares += 1
+
+    return squares // 2
+
 
 
 def main():
     lines = get_lines("input_03.txt")
     grid = parse_input(lines)
-    print("Part 1:", part_1(grid))
+    print("Part 1:", part_1(grid.copy()))
     print("Part 2:", part_2(grid))
 
 

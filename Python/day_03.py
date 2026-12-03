@@ -4,8 +4,7 @@ from aoc import get_lines, parse_grid, Point
 
 
 def parse_input(lines: List[str]) -> Set[Point]:
-    grid = parse_grid(lines, '#')
-    return grid
+    return parse_grid(lines, '#')
 
 
 def part_1(grid: Set[Point]) -> int:
@@ -29,8 +28,6 @@ def part_1(grid: Set[Point]) -> int:
                 squares += 1
     return squares
 
-    pass
-
 
 def part_2(grid: Set[Point]) -> int:
     squares = 0
@@ -44,16 +41,13 @@ def part_2(grid: Set[Point]) -> int:
             p2 = Point(point.x - y_delta, point.y + x_delta)
             if p1 in grid and p2 in grid and not (p1 in found or p2 in found):
                 squares += 1
-                found.add(p1)
-                found.add(p2)
+                found.update({p1,p2})
             p1 = Point(corner.x + y_delta, corner.y - x_delta)
             p2 = Point(point.x + y_delta, point.y - x_delta)
             if p1 in grid and p2 in grid and not (p1 in found or p2 in found):
                 squares += 1
-                found.add(p1)
-                found.add(p2)
+                found.update({p1, p2})
     return squares
-
 
 
 def main():

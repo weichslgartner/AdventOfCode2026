@@ -39,14 +39,16 @@ def part_2(grid: Set[Point]) -> int:
             y_delta = point.y - corner.y
             p1 = Point(corner.x - y_delta, corner.y + x_delta)
             p2 = Point(point.x - y_delta, point.y + x_delta)
-            if p1 in grid and p2 in grid and not (p1 in found or p2 in found):
+            possible_square = frozenset(sorted([corner, point, p1, p2]))
+            if p1 in grid and p2 in grid and possible_square not in found:
                 squares += 1
-                found.update({p1,p2})
+                found.add(possible_square)
             p1 = Point(corner.x + y_delta, corner.y - x_delta)
             p2 = Point(point.x + y_delta, point.y - x_delta)
-            if p1 in grid and p2 in grid and not (p1 in found or p2 in found):
+            possible_square = frozenset(sorted([corner, point, p1, p2]))
+            if p1 in grid and p2 in grid and possible_square not in found:
                 squares += 1
-                found.update({p1, p2})
+                found.add(possible_square)
     return squares
 
 

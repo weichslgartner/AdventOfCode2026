@@ -1,11 +1,10 @@
-from collections import defaultdict
 from typing import List
 
 from aoc import get_lines
 
 
 def check_sequence(line: str, substring: str) -> bool:
-    must_be = defaultdict(set)
+    must_be: list[str | None] = [None] * len(substring)
     for i in range(0, len(line), len(substring)):
         for j in range(len(substring)):
             if i + j >= len(line):
@@ -13,8 +12,9 @@ def check_sequence(line: str, substring: str) -> bool:
             if line[i + j] == '?':
                 continue
             if substring[j] == '?':
-                must_be[j].add(line[i + j])
-                if len(must_be[j]) > 1:
+                if must_be[j] is None:
+                    must_be[j] = line[i + j]
+                elif must_be[j] != line[i + j]:
                     return False
                 continue
             if line[i + j] != substring[j]:

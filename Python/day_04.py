@@ -13,10 +13,9 @@ def check_sequence(line: str, substring: str) -> bool:
             if line[i + j] == '?':
                 continue
             if substring[j] == '?':
-                if line[i + j] != '?':
-                    must_be[j].add(line[i + j])
-                    if len(must_be[j]) > 1:
-                        return False
+                must_be[j].add(line[i + j])
+                if len(must_be[j]) > 1:
+                    return False
                 continue
             if line[i + j] != substring[j]:
                 return False

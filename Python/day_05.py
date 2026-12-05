@@ -54,11 +54,12 @@ def calc_ops(current: int, op: Op) -> int:
     return result
 
 
-def dfs(current: int, ops, depth: int, results: Set[int]):
+def dfs(current: int, ops:List[Op], depth: int, results: Set[int]):
     if depth == 0:
         return
     for op in ops:
         c = calc_ops(current, op)
+        results.add(c)
         dfs(c, ops, depth - 1, results)
 
 

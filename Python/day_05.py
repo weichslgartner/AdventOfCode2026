@@ -59,8 +59,6 @@ def dfs(current: int, ops, depth: int, results: Set[int]):
         return
     for op in ops:
         c = calc_ops(current, op)
-        if not (c in results):
-            results.add(c)
         dfs(c, ops, depth - 1, results)
 
 

@@ -19,7 +19,7 @@ Op = tuple[Operation, *tuple[int, ...]]
 
 def parse_input(line: str) -> List[Op]:
     ops = []
-    for token in line.split(' '):
+    for token in line.split():
         op = Operation.APPEND
         if '*' in token:
             op = Operation.MULTIPLY
@@ -61,6 +61,7 @@ def dfs(current: int, ops:List[Op], depth: int, results: Set[int]):
         c = calc_ops(current, op)
         results.add(c)
         dfs(c, ops, depth - 1, results)
+
 
 
 def bfs(current: int, ops: List[Op]) -> Set[int]:

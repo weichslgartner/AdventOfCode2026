@@ -24,10 +24,8 @@ def step_sum(n: int) -> int:
 def search_letter(password: str, pos: int) -> str:
     if pos <= len(password):
         return password[pos - 1]
-
     added_chars = pos - len(password)
     step = min_steps(added_chars)
-
     prev_total_len = len(password) + step_sum(step - 1)
     offset = pos - prev_total_len - 1
     prev_pos = (2 * step - 1) - offset
